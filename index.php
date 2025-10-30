@@ -1,3 +1,6 @@
+<?php 
+include 'dbconn.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +16,7 @@
 </head>
 <body>
   <h2>Student Record Management</h2>
- <form class="row g-3">
+ <form class="row g-3" method="post" action="insert.php">
    <div class="col-md-6">
      <label for="name" class="form-label">Name</label>
      <input type="text" class="form-control" id="name" name="name">
@@ -45,39 +48,53 @@
   
 
   <div class="col-12">
-    <input type="submit" class="btn btn-primary " ></input>
+    <input type="submit" class="btn btn-primary " >
   </div>
 </form>
+
 
 
 <table class="table">
   <thead>
     <tr>
-      <th scope="col">#</th>
-      <th scope="col">First</th>
-      <th scope="col">Last</th>
-      <th scope="col">Handle</th>
+      <th scope="col">Id</th>
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Address</th>
+      <th scope="col">City</th>
+      <th scope="col">Phone Number</th>
+      <th scope="col">Operations</th>
     </tr>
-  </thead>
+  
+   <?php 
+    $sqll="SELECT * FROM CRUD";
+    $result=$conn->query($sqll);
+
+
+    
+    if($result && $result->num_rows>0){
+      while($rr=$result->fetch_assoc()){
+        echo "<tr>
+        <td>{$rr['id']}</td>
+        <td>{$rr['name']}</td>
+        <td>{$rr['email']}</td>
+        <td>{$rr['address']}</td>
+        <td>{$rr['city']}</td>
+        <td>{$rr['phone']}</td>
+        <td>
+          <a href='update.php?id={$rr['id']}' class='btn btn-sm btn-secondary'' >UPDATE</a>
+          <a href='delete.php?id={$rr['id']}' class='btn btn-sm btn-danger' >DELETE</a>
+        </td>
+        </tr>";
+      }
+    }
+   
+   
+   ?>
+   </thead>
   <tbody>
-    <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>@mdo</td>
-    </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>Jacob</td>
-      <td>Thornton</td>
-      <td>@fat</td>
-    </tr>
-    <tr>
-      <th scope="row">3</th>
-      <td>John</td>
-      <td>Doe</td>
-      <td>@social</td>
-    </tr>
+    
+
   </tbody>
 </table>
 
